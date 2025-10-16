@@ -1,0 +1,267 @@
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EL-MANDI - Mandi Corner</title>
+   <link rel="stylesheet" href="resa.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <meta name="description" content="EL-MANDI Restaurant - Authentic Mandi and Arabic cuisine in Marsa Alam, Egypt">
+</head>
+<body>
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+        <button id="switch-to-en" class="lang-btn">English</button>
+        <button id="switch-to-ar" class="lang-btn">العربية</button>
+    </div>
+    
+    <!-- Header -->
+    <header id="home">
+        <div class="logo-container">
+            <img src="logg.jpg" alt="EL-MANDI Logo" class="logo-img">
+            <h1 class="logo-text">EL-MANDI</h1>
+        </div>
+        <p class="tagline" data-translate="tagline">Mandi Corner - Restaurant that mixes Arabic & Eastern & Italian</p>
+        <a href="#menu" class="cta-button" data-translate="explore-menu">Explore Our Menu</a>
+    </header>
+    
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#home" data-translate="home">Home</a></li>
+            <li><a href="#about" data-translate="about">About</a></li>
+            <li><a href="#menu" data-translate="menu">Menu</a></li>
+            <li><a href="#gallery" data-translate="gallery">Gallery</a></li>
+            <li><a href="#contact" data-translate="contact">Contact</a></li>
+            <li><a href="#" id="view-cart"><span data-translate="cart">Cart</span> (<span id="cart-count">0</span>)</a></li>
+            <li><a href="#" id="customer-service" data-translate="customer-service">Customer Service</a></li>
+        </ul>
+    </nav>
+    
+    <!-- Shopping Cart -->
+    <div class="cart-container" id="cart-container">
+        <h3 data-translate="your-order">Your Order</h3>
+        <div id="cart-items"></div>
+        <div class="cart-total" data-translate="total">Total: <span id="cart-total">0</span> EGP</div>
+        <button class="cta-button checkout-btn" id="checkout-btn" data-translate="checkout">Checkout</button>
+    </div>
+    
+    <!-- Customer Service Dashboard -->
+    <div class="dashboard" id="dashboard">
+        <div class="dashboard-content">
+            <span class="close-dashboard" id="close-dashboard">&times;</span>
+            <h2 data-translate="customer-dashboard">Customer Service Dashboard</h2>
+            
+            <div class="orders-list">
+                <h3 data-translate="recent-orders">Recent Orders</h3>
+                <div id="orders-container"></div>
+            </div>
+            
+            <div class="reviews-container">
+                <h3 data-translate="customer-reviews">Customer Reviews</h3>
+                <div id="reviews-container"></div>
+                
+                <div class="add-review-form">
+                    <h4 data-translate="add-review">Add New Review</h4>
+                    <input type="text" id="review-customer" data-translate-placeholder="customer-name" placeholder="Customer Name">
+                    <textarea id="review-text" data-translate-placeholder="review-text" placeholder="Review Text"></textarea>
+                    <select id="review-rating">
+                        <option value="5">★★★★★</option>
+                        <option value="4">★★★★☆</option>
+                        <option value="3">★★★☆☆</option>
+                        <option value="2">★★☆☆☆</option>
+                        <option value="1">★☆☆☆☆</option>
+                    </select>
+                    <button class="cta-button" id="add-review-btn" data-translate="add-review-btn">Add Review</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title" data-translate="about-us">About EL-MANDI</h2>
+        <div class="about-container">
+            <div class="about-text">
+                <p data-translate="about-text-1">✨ Welcome to Al-Mandi Corner – The Flavor of the South in the Heart of Marsa Alam! 📍 Our restaurant is where the aroma of spices meets warm hospitality, offering you an authentic dining experience with a unique Yemeni touch. 🍽️</p>
+                <p data-translate="about-text-2">Why Choose Al-Mandi Corner? Authentic Mandi: Tender lamb or chicken steamed over fragrant rice, just the way you love it! Family Atmosphere: Comfortable decor and friendly service make you feel right at home. Perfect Location: In Marsa Alam. Affordable Prices and High Quality: Because great taste shouldn't be expensive. 🌟</p>
+                <p data-translate="about-text-3">Whether you're a tourist looking for a local experience or a resident wanting to taste mandi like never before… Al-Mandi Corner is your destination.</p>
+            </div>
+            <div class="about-image">
+                <img src="home_bg.jpeg" alt="EL-MANDI Restaurant Interior">
+            </div>
+        </div>
+    </section>
+    
+    <!-- Menu Section -->
+    <section id="menu">
+        <h2 class="section-title" data-translate="our-menu">Our Menu</h2>
+        
+        <div class="menu-tabs">
+            <div class="menu-tab active" data-category="mandi" data-translate="mandi-corner">Mandi Corner</div>
+            <div class="menu-tab" data-category="grills" data-translate="grills-corner">Grills Corner</div>
+            <div class="menu-tab" data-category="sandwiches" data-translate="sandwiches-corner">Sandwiches Corner</div>
+            <div class="menu-tab" data-category="eastern" data-translate="eastern-corner">Eastern Corner</div>
+            <div class="menu-tab" data-category="pizza" data-translate="pizza-corner">Pizza Corner</div>
+            <div class="menu-tab" data-category="pasta" data-translate="pasta-corner">Pasta Corner</div>
+            <div class="menu-tab" data-category="salads" data-translate="salads-corner">Salads Corner</div>
+            <div class="menu-tab" data-category="soup" data-translate="soup-corner">Soup Corner</div>
+        </div>
+        
+        <!-- Menu categories will be populated by JavaScript -->
+        <div id="menu-categories-container"></div>
+    </section>
+    
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <h2 class="section-title" data-translate="gallery">Gallery</h2>
+        <div class="gallery-grid" id="gallery-container">
+            <!-- Gallery items will be populated by JavaScript -->
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title" data-translate="contact-us">Contact Us</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3 data-translate="contact-info">Contact Information</h3>
+                <p><i class="fas fa-map-marker-alt"></i> <span data-translate="address">9th Street Red sea Hotel, next to the Cooperation Gas Station, Marsa Alam, Egypt</span></p>
+                <p><i class="fas fa-phone"></i> +201090019070</p>
+                <p><i class="fas fa-envelope"></i> info@elmandi-marsa.com</p>
+                <p><i class="fas fa-clock"></i> <span data-translate="working-hours">Sunday - Thursday: 10 AM - 12 AM<br>Friday - Saturday: 1 PM - 1 AM</span></p>
+                
+                <div class="contact-map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3568.123456789012!2d34.12345678901234!3d26.123456789012345!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjbCsDA3JzI0LjQiTiAzNMKwMDcnMjQuNCJF!5e0!3m2!1sen!2seg!4v1234567890123!5m2!1sen!2seg" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+            
+            <div class="contact-form">
+                <h3 data-translate="book-table">Book a Table</h3>
+                <form id="reservationForm">
+                    <div class="form-group">
+                        <label for="name" data-translate="full-name">Full Name</label>
+                        <input type="text" id="name" name="name" required data-translate-placeholder="enter-name" placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone" data-translate="phone-number">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" required data-translate-placeholder="enter-phone" placeholder="Enter your phone number">
+                    </div>
+                    <div class="form-group">
+                        <label for="date" data-translate="date">Date</label>
+                        <input type="date" id="date" name="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="time" data-translate="time">Time</label>
+                        <input type="time" id="time" name="time" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="guests" data-translate="number-guests">Number of Guests</label>
+                        <select id="guests" name="guests" required>
+                            <option value="1" data-translate="1-person">1 person</option>
+                            <option value="2" data-translate="2-people">2 people</option>
+                            <option value="3" data-translate="3-people">3 people</option>
+                            <option value="4" data-translate="4-people">4 people</option>
+                            <option value="5" data-translate="5-people">5 people</option>
+                            <option value="6" data-translate="6-people">6 people</option>
+                            <option value="7" data-translate="7-people">7 people or more</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message" data-translate="additional-notes">Additional Notes (Optional)</label>
+                        <textarea id="message" name="message" data-translate-placeholder="enter-notes" placeholder="Enter any special requests"></textarea>
+                    </div>
+                    <button type="submit" data-translate="confirm-reservation">Confirm Reservation</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">
+            <img src="logg.jpg" alt="EL-MANDI Logo" class="footer-logo-img">
+            <h3>EL-MANDI</h3>
+        </div>
+        <div class="social-links">
+            <a href="https://www.facebook.com/people/El-Mandi-Restaurant-%D8%B1%D9%83%D9%86-%D8%A7%D9%84%D9%85%D9%86%D8%AF%D9%8A/61578242585560/"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-snapchat"></i></a>
+        </div>
+        <p class="copyright">&copy; <span data-translate="copyright">2025 EL-MANDI Restaurant. All Rights Reserved.</span></p>
+    </footer>
+    
+    <!-- Admin Controls -->
+    <div class="admin-controls">
+        <button class="admin-btn" id="admin-toggle">⚙️</button>
+        <div class="admin-panel" id="admin-panel">
+            <h3 data-translate="admin-panel">Admin Panel</h3>
+            <select id="admin-action">
+                <option value="" data-translate="select-action">Select Action</option>
+                <option value="add-menu" data-translate="add-menu-item">Add Menu Item</option>
+                <option value="edit-about" data-translate="edit-about">Edit About Text</option>
+                <option value="add-gallery" data-translate="add-gallery">Add Gallery Image</option>
+                <option value="manage-reviews" data-translate="manage-reviews">Manage Reviews</option>
+                <option value="manage-orders" data-translate="manage-orders">Manage Orders</option>
+                <option value="manage-reservations" data-translate="manage-reservations">Manage Reservations</option>
+            </select>
+            
+            <div id="add-menu-form" class="admin-form">
+                <input type="text" id="menu-item-name" data-translate-placeholder="item-name" placeholder="Item Name">
+                <select id="menu-item-category">
+                    <option value="mandi" data-translate="mandi-corner">Mandi Corner</option>
+                    <option value="grills" data-translate="grills-corner">Grills Corner</option>
+                    <option value="sandwiches" data-translate="sandwiches-corner">Sandwiches Corner</option>
+                    <option value="eastern" data-translate="eastern-corner">Eastern Corner</option>
+                    <option value="pizza" data-translate="pizza-corner">Pizza Corner</option>
+                    <option value="pasta" data-translate="pasta-corner">Pasta Corner</option>
+                    <option value="salads" data-translate="salads-corner">Salads Corner</option>
+                    <option value="soup" data-translate="soup-corner">Soup Corner</option>
+                </select>
+                <input type="text" id="menu-item-price" data-translate-placeholder="item-price" placeholder="Price (EGP)">
+                <input type="text" id="menu-item-image" data-translate-placeholder="image-url" placeholder="Image URL">
+                <textarea id="menu-item-description" data-translate-placeholder="item-description" placeholder="Description"></textarea>
+                <button class="cta-button" id="add-menu-item" data-translate="add-item">Add Item</button>
+            </div>
+            
+            <div id="edit-about-form" class="admin-form" style="display:none;">
+                <textarea id="about-text-content" rows="6" data-translate-placeholder="about-text" placeholder="About text content"></textarea>
+                <button class="cta-button" id="save-about-text" data-translate="save-changes">Save Changes</button>
+            </div>
+            
+            <div id="add-gallery-form" class="admin-form" style="display:none;">
+                <input type="text" id="gallery-image-url" data-translate-placeholder="image-url" placeholder="Image URL">
+                <input type="text" id="gallery-image-alt" data-translate-placeholder="image-description" placeholder="Image Description">
+                <button class="cta-button" id="add-gallery-image" data-translate="add-image">Add Image</button>
+            </div>
+            
+            <div id="manage-reviews-form" class="admin-form" style="display:none;">
+                <div id="admin-reviews-list"></div>
+                <button class="cta-button" id="refresh-reviews" data-translate="refresh-reviews">Refresh Reviews</button>
+            </div>
+            
+            <div id="manage-orders-form" class="admin-form" style="display:none;">
+                <div id="admin-orders-list"></div>
+                <button class="cta-button" id="refresh-orders" data-translate="refresh-orders">Refresh Orders</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-modal">&times;</span>
+            <h3 data-translate="admin-login">Admin Login</h3>
+            <input type="text" id="admin-username" data-translate-placeholder="username" placeholder="Username">
+            <input type="password" id="admin-password" data-translate-placeholder="password" placeholder="Password">
+            <button class="cta-button" id="login-btn" data-translate="login">Login</button>
+        </div>
+    </div>
+    
+    <script src="resa.js"></script>
+</body>
+</html>
+```
